@@ -1,28 +1,4 @@
-mod front_of_house {
-    pub mod hosting {
-        pub fn add_to_waitlist() {
-            println!("add to waitlist");
-        }
-
-        fn seat_at_table() {
-            println!("seat at table");
-        }
-    }
-
-    mod serving {
-        fn take_order() {
-            println!("take order");
-        }
-
-        fn serve_order() {
-            println!("serve order");
-        }
-
-        fn take_payment() {
-            println!("take payment")
-        }
-    }
-}
+mod front_of_house;
 
 // idiomatic to use like this and not the entire function
 // that way when calling add_to_waitlist() you know its from somewhere else

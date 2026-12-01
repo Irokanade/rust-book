@@ -8,7 +8,7 @@ members = ["backyard",
     "loops", "matches",
     "ownership",
     "rectangles",
-    "references",
+    "references", "restaurant",
     "structs",
     "variables",
 ]

@@ -144,7 +144,21 @@ fn main() {
     // Rather than indexing using [] with a single number,
     // you can use [] with a range to create a string slice containing particular bytes
     let hello = "Здравствуйте";
-    let s = &hello[0..4];
+    println!("utf-8 str: {hello}");
+    // also this slice would have like bounds checking for utf-8
+    let hello_slice = &hello[0..4];
+    println!("slice into &str is fine but not index: {}", hello_slice);
+
+    // iterating over strings
+    // chars
+    for c in "Зд".chars() {
+        println!("{c}");
+    }
+
+    // bytes
+    for b in "Зд".bytes() {
+        println!("{b}");
+    }
 }
 
 fn reverse_ascii_string(s: &mut String) {

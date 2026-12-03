@@ -28,6 +28,14 @@ fn main() {
     v1.push(6);
     v1.push(7);
     v1.push(8);
+    v1.push(8);
+    v1.push(8);
+    v1.push(1);
+    v1.push(2);
+    v1.push(2);
+
+    println!("median of v1 is: {}", median(&mut v1));
+    println!("mode of v1 is: {}", mode(&v1));
 
     let third: &i32 = &v[2];
     println!("The third element is {third}");
@@ -86,7 +94,7 @@ fn main() {
     assert_eq!(bytes, s_bytes);
 
     // create a new empty String
-    let mut s = String::new();
+    let s = String::new();
     println!("emtpy String {}", s);
 
     // create with initial content
@@ -236,4 +244,57 @@ fn reverse_ascii_string(s: &mut String) {
             right -= 1;
         }
     }
+}
+
+fn median(v: &mut [i32]) -> i32 {
+    assert!(!v.is_empty(), "cannot compute median of an empty slice");
+    v.sort_unstable();
+    v[v.len() / 2]
+}
+
+fn mode(v: &[i32]) -> i32 {
+    assert!(!v.is_empty(), "cannot compute mode of an empty slice");
+    let mut freqs: HashMap<i32, u32> = HashMap::new();
+    for &num in v {
+        let count = freqs.entry(num).or_insert(0);
+        *count += 1;
+    }
+
+    let mut best_num = v[0];
+    let mut best_count = 0;
+
+    for (&num, &count) in &freqs {
+        if count > best_count {
+            best_count = count;
+            best_num = num;
+        }
+    }
+    best_num
+}
+
+fn to_pig_latin(s: &mut String) {
+    let first = s.chars().next().unwrap();
+
+    // if first char is vowel append -hey
+    const VOWELS: &str = "AEIOUaeiou";
+    for c in VOWELS.chars() {
+        if first == c {
+            // preallocate 4 extra chars for "-hey" or "-ay"
+            s.reserve(4);
+            s.push_str("-hey");
+            return;
+        }
+    }
+
+    // else find first consonant and move it to the end and append ay
+    // but since the first char is not vowel then our first char is a consonant lol
+    // since we are going to reserve 3 extra this might copy
+    // if we call remove after reserve, remove will shift causing another copy
+    // hence creating new string copy once then move into result saves one copy
+
+    // TODO: optimize this
+    s.remove(0);
+    s.push('-');
+    s.push(first);
+    s.push_str("ay");
 }

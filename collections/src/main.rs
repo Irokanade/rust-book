@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 enum SpreadsheetCell {
     Int(i32),
     Float(f64),
@@ -159,6 +161,64 @@ fn main() {
     for b in "Зд".bytes() {
         println!("{b}");
     }
+
+    // o.o it infers the k v type based on my first insert
+    let mut scores = HashMap::new();
+    scores.insert(String::from("Blue"), 10);
+    scores.insert(String::from("Yellow"), 50);
+
+    let team_name = String::from("Blue");
+    // get returns Option<&V>
+    // copied() returns Option<V> by calling option instead of &V
+    // unwrap_or() to get score or default to 0
+    let score = scores.get(&team_name).copied().unwrap_or(0);
+    println!("{team_name} score is: {score}");
+
+    // iterating over HashMap
+    for (key, value) in &scores {
+        println!("{key}, {value}");
+    }
+
+    let field_name = String::from("Favourite colour");
+    let field_value = String::from("Blue");
+
+    let mut map = HashMap::new();
+    // inserts moves k v into the HashMap
+    map.insert(field_name, field_value);
+    // println!("is field_name still valid: {}", field_name);
+    // println!("is field_value still valid: {}", field_value);
+
+    // overwriting a value
+    scores.insert(String::from("Blue"), 25);
+    println!("{scores:?}");
+
+    // adding key and value only if said key is not present
+    // does not do anything since key Blue exist
+    // entry() returns Entry enum
+    let old_value = scores.entry(String::from("Blue")).or_insert(50);
+    println!(
+        "entry() returns mutable reference to the current/new value: {}",
+        old_value
+    );
+    // inserts as Red key does not exist
+    let new_value = scores.entry(String::from("Red")).or_insert(50);
+    println!(
+        "entry() returns mutable reference to the current/new value: {}",
+        new_value
+    );
+    println!("{scores:?}");
+
+    // updating a value based on the old value
+    let text = "hello world wonderful world";
+    let mut map = HashMap::new();
+    for word in text.split_whitespace() {
+        // we can do it in one line but im curious to what Entry is
+        // let count = map.entry(word).or_insert(0);
+        let count_entry = map.entry(word);
+        let count = count_entry.or_insert(0);
+        *count += 1;
+    }
+    println!("{map:?}");
 }
 
 fn reverse_ascii_string(s: &mut String) {

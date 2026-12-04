@@ -19,6 +19,49 @@ struct ArrayRefU8_4<'a> {
     _marker: core::marker::PhantomData<&'a [u8; 4]>,
 }
 
+struct DepartmentEmployees {
+    department_employees: hashbrown::HashMap<String, Vec<String>>,
+}
+
+impl DepartmentEmployees {
+    fn new() -> Self {
+        Self {
+            department_employees: hashbrown::HashMap::new(),
+        }
+    }
+
+    fn add_department_employee_v1(self: &mut Self, department: &str, employee: &str) {
+        match self.department_employees.get_mut(department) {
+            Some(employees) => employees.push(employee.to_owned()),
+            None => {
+                self.department_employees
+                    .insert(department.to_owned(), vec![employee.to_owned()]);
+            }
+        }
+    }
+
+    fn add_department_employee_v2(self: &mut Self, department: &str, employee: &str) {
+        // by using hashbrown entry_ref we can save on one more lookup
+        // but this is not in the std HashMap :'(
+        self.department_employees
+            .entry_ref(department)
+            .or_default()
+            .push(employee.to_owned());
+    }
+
+    fn list_employees_by_department(self: &Self, department: &str) {
+        let employees = self.department_employees.get(department);
+        match employees {
+            Some(employees) => {
+                for employee in employees {
+                    println!("{employee}");
+                }
+            }
+            None => println!("Department '{department}' not found"),
+        }
+    }
+}
+
 fn main() {
     // macro to create a new vector that holds the values you give it
     let mut v = vec![1, 2, 3, 4, 5];
@@ -227,6 +270,25 @@ fn main() {
         *count += 1;
     }
     println!("{map:?}");
+
+    let mut reverse_me = String::from("rust");
+    reverse_ascii_string(&mut reverse_me);
+    println!("reverse_me(rust): {}", reverse_me);
+
+    let mut pig_latinze_1 = String::from("first");
+    let mut pig_latinze_2 = String::from("apple");
+    to_pig_latin(&mut pig_latinze_1);
+    to_pig_latin(&mut pig_latinze_2);
+    println!("to pig latin: {}", pig_latinze_1);
+    println!("to pig latin: {}", pig_latinze_2);
+
+    let mut department_employees = DepartmentEmployees::new();
+
+    department_employees.add_department_employee_v1("Engineering", "Michael");
+    department_employees.add_department_employee_v1("Marketing", "Bob");
+    department_employees.add_department_employee_v2("Engineering", "Alice");
+
+    department_employees.list_employees_by_department("Engineering");
 }
 
 fn reverse_ascii_string(s: &mut String) {
@@ -273,12 +335,12 @@ fn mode(v: &[i32]) -> i32 {
 }
 
 fn to_pig_latin(s: &mut String) {
-    let first = s.chars().next().unwrap();
+    let first_char = s.chars().next().unwrap();
 
     // if first char is vowel append -hey
     const VOWELS: &str = "AEIOUaeiou";
     for c in VOWELS.chars() {
-        if first == c {
+        if first_char == c {
             // preallocate 4 extra chars for "-hey" or "-ay"
             s.reserve(4);
             s.push_str("-hey");
@@ -292,9 +354,13 @@ fn to_pig_latin(s: &mut String) {
     // if we call remove after reserve, remove will shift causing another copy
     // hence creating new string copy once then move into result saves one copy
 
-    // TODO: optimize this
-    s.remove(0);
-    s.push('-');
-    s.push(first);
-    s.push_str("ay");
+    let (second_char_idx, _) = s.char_indices().nth(1).unwrap();
+    let mut new_string = String::with_capacity(s.len() + 3);
+    new_string.push_str(&s[second_char_idx..]);
+    new_string.push('-');
+    new_string.push(first_char);
+    new_string.push_str("ay");
+
+    // cheap swap strings via move
+    *s = new_string;
 }

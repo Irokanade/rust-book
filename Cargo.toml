@@ -2,7 +2,7 @@
 resolver = "3"
 members = ["backyard",
     "collections",
-    "enums",
+    "enums", "error-handling",
     "functions",
     "guessing_game",
     "hello_cargo",

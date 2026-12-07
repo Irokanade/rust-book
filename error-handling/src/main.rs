@@ -1,5 +1,5 @@
 use std::{
-    fs::File,
+    fs::{self, File},
     io::{self, ErrorKind, Read},
 };
 
@@ -35,6 +35,26 @@ fn main() {
     // expect is the same as unwrap but with custom error message
     let _greeting_file_4 =
         File::open("hello.txt").expect("hello.txt should be included in this project");
+
+    // ？ operator only compatible with functions are compatible with the value of the ?
+    // in main function's case this is not compatible and will not compile
+    // let greeting_file = File::open("hello.txt")?;
+
+    // just unwrap all since its just me trying stuff out :D
+    let username_v1 = read_username_from_file_v1().unwrap();
+    let username_v2 = read_username_from_file_v2().unwrap();
+    let username_v3 = read_username_from_file_v3().unwrap();
+    let username_v4 = read_username_from_file_v4().unwrap();
+
+    println!(
+        "{} {} {} {}",
+        username_v1, username_v2, username_v3, username_v4,
+    );
+
+    println!(
+        "last char of first line is {}",
+        last_char_of_first_line("\nhi").unwrap()
+    );
 }
 
 fn read_username_from_file_v1() -> Result<String, io::Error> {
@@ -53,9 +73,27 @@ fn read_username_from_file_v1() -> Result<String, io::Error> {
 }
 
 // the ? operator shortcut
-fn read_user_name_from_file_v2() -> Result<String, io::Error> {
+fn read_username_from_file_v2() -> Result<String, io::Error> {
     let mut username_file = File::open("hello.txt")?;
     let mut username = String::new();
     username_file.read_to_string(&mut username)?;
     Ok(username)
+}
+
+// chaining method calls with ? and .
+fn read_username_from_file_v3() -> Result<String, io::Error> {
+    let mut username = String::new();
+    File::open("hello.txt")?.read_to_string(&mut username)?;
+
+    Ok(username)
+}
+
+fn read_username_from_file_v4() -> Result<String, io::Error> {
+    fs::read_to_string("hello.txt")
+}
+
+// ? operator can also be used with Option enums
+fn last_char_of_first_line(text: &str) -> Option<char> {
+    // lines() returns an iterator over the lines of the string
+    text.lines().next()?.chars().last()
 }

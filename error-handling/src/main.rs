@@ -1,9 +1,32 @@
 use std::{
+    error::Error,
     fs::{self, File},
     io::{self, ErrorKind, Read},
+    net::IpAddr,
 };
 
-fn main() {
+pub struct Guess {
+    value: i32,
+}
+
+impl Guess {
+    pub fn new(value: i32) -> Guess {
+        // if many functions had requirement of value being in range of 1 to 100
+        // in order to protect from invariance instead of manually check in every function call
+        // just make the invariance impossible by returning early and branching
+        if value < 1 || value > 100 {
+            panic!("Guess value must be between 1 and 100, got {value}.")
+        }
+
+        Guess { value }
+    }
+
+    pub fn value(&self) -> i32 {
+        self.value
+    }
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
     let greeting_file_result = File::open("hello.txt");
 
     let _greeting_file = match greeting_file_result {
@@ -53,8 +76,20 @@ fn main() {
 
     println!(
         "last char of first line is {}",
-        last_char_of_first_line("\nhi").unwrap()
+        last_char_of_first_line("hi").unwrap()
     );
+
+    // using expect in a hard coded value is perfectly fine
+    // since the compiler does not understand what are valid ip addresses
+    let home: IpAddr = "127.0.0.1"
+        .parse()
+        .expect("Hardcoded IP address should be valid");
+    println!("home ip address is: {home}");
+
+    // main function can return Result<(), E>
+    // Box<dyn Error> is a trait object
+    let _greeting_file = File::open("hello.txt")?;
+    Ok(())
 }
 
 fn read_username_from_file_v1() -> Result<String, io::Error> {

@@ -3,6 +3,8 @@ use std::io;
 
 use rand::prelude::*;
 
+use guessing_game::guessing_game::Guess;
+
 fn main() {
     let secret_number = rand::rng().random_range(1..=100);
     println!("The secret number is: {secret_number}");
@@ -22,18 +24,21 @@ fn main() {
         println!("You guessed: {guess}");
         println!("T: {t}");
 
-        let guess: u32 = match guess.trim().parse() {
+        let guess: i32 = match guess.trim().parse() {
             Ok(num) => num,
             Err(_) => continue,
         };
 
-        let t = match guess.cmp(&secret_number) {
+        // use our new valid object
+        let guess = Guess::new(guess);
+
+        let _t = match guess.value().cmp(&secret_number) {
             Ordering::Less => println!("Too small!"),
             Ordering::Greater => println!("Too big!"),
             Ordering::Equal => {
                 println!("You win!");
                 break;
-            },
+            }
         };
     }
 

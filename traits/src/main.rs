@@ -39,4 +39,13 @@ fn main() {
     println!("New article available! {}", default_article.summarize());
 
     notify(&default_article);
+
+    let hello_kitty = String::from("hello kitty");
+    // wow i can do stuff like this
+    // since String impl Display
+    // and impl<T: Display> Summary for T {}
+    // hence any Display trait wil also impl Summary trait
+    // thanks to blanket implementations
+    let hello_kitty_author_summary = hello_kitty.summarize_author();
+    println!("{hello_kitty_author_summary}");
 }

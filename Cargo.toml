@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["backyard",
+members = ["aggregator","backyard",
     "collections",
     "enums", "error-handling",
     "functions", "generics",
@@ -10,6 +10,6 @@ members = ["backyard",
     "ownership", "panic",
     "rectangles",
     "references", "restaurant",
-    "structs",
+    "structs", "traits",
     "variables",
 ]

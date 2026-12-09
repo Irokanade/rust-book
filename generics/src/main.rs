@@ -1,11 +1,56 @@
+use std::io::{Error, ErrorKind};
+
 struct Point<T> {
     x: T,
     y: T,
 }
 
-struct PointV2<T, U> {
-    x: T,
-    y: U,
+impl<T> Point<T> {
+    fn x(&self) -> &T {
+        &self.x
+    }
+}
+
+// only type f32 has this method
+// pretty cool
+impl Point<f32> {
+    fn distance_from_origin(&self) -> f32 {
+        (self.x.powi(2) + self.y.powi(2)).sqrt()
+    }
+}
+
+struct PointV2<X1, Y1> {
+    x: X1,
+    y: Y1,
+}
+
+impl<X1, Y1> PointV2<X1, Y1> {
+    fn mixup<X2, Y2>(self, other: PointV2<X2, Y2>) -> PointV2<X1, Y2> {
+        PointV2 {
+            x: self.x,
+            y: other.y,
+        }
+    }
+}
+
+// generics in enums
+enum MyOption<T> {
+    Some(T),
+    None,
+}
+
+enum MyResult<T, E> {
+    Ok(T),
+    Err(E),
+}
+
+impl<T, E> MyResult<T, E> {
+    pub fn unwrap(self) -> T {
+        match self {
+            MyResult::Ok(value) => value,
+            MyResult::Err(_) => panic!("called `MyResult::unwrap()` on an Err value"),
+        }
+    }
 }
 
 fn largest<T: std::cmp::PartialOrd>(list: &[T]) -> &T {
@@ -36,8 +81,18 @@ fn main() {
     let result = largest(&char_list);
     println!("The largest char is {result}");
 
-    let _integer = Point { x: 5, y: 10 };
+    let integer = Point { x: 5, y: 10 };
     let _float = Point { x: 1.0, y: 4.0 };
+    let single = Point {
+        x: 1.0f32,
+        y: 4.0f32,
+    };
+
+    println!("integer.x: {}", integer.x());
+    println!(
+        "distance of float var to origin: {}",
+        single.distance_from_origin()
+    );
 
     // wont compile since the two types must be the same based on our definition
     // let wont_work = Point { x: 5, y: 4.0 };
@@ -46,4 +101,33 @@ fn main() {
     let _both_float = PointV2 { x: 1.0, y: 4.0 };
     // since now V2 accepts 2 types we can do this now
     let _integer_and_float = PointV2 { x: 5, y: 4.0 };
+
+    let p1 = PointV2 { x: 5, y: 10.4 };
+    let p2 = PointV2 { x: "Hello", y: 'c' };
+
+    let p3 = p1.mixup(p2);
+    println!("p3 = {{ x: {}, y: {} }}", p3.x, p3.y);
+
+    let my_option_some = MyOption::Some(5);
+    let my_option_none: MyOption<i32> = MyOption::None;
+    match my_option_none {
+        MyOption::Some(value) => println!("Value is {value}"),
+        MyOption::None => println!("Value is None"),
+    }
+
+    if let MyOption::Some(value) = my_option_some {
+        println!("Value is {value}");
+    } else {
+        println!("Value is none :(");
+    }
+
+    let maybe_result: MyResult<i32, std::io::Error> = MyResult::Ok(200);
+    let result = maybe_result.unwrap(); // custom unwrap()
+    println!("result is: {result}");
+
+    let maybe_result: MyResult<i32, std::io::Error> =
+        MyResult::Err(Error::new(ErrorKind::Other, "error message"));
+    if let MyResult::Err(e) = maybe_result {
+        println!("{}", e);
+    }
 }

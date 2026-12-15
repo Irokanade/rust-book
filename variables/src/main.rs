@@ -23,29 +23,29 @@ fn main() {
     println!("binary_scalar: {binary_scalar}");
 
     // IEEE 753
-    let double = 2.0;
-    let single: f32 = 2.0;
+    let _double = 2.0;
+    let _single: f32 = 2.0;
 
     // addition
-    let sum = 5 + 10;
+    let _sum = 5 + 10;
 
     // subtraction
-    let difference = 95.5 - 4.3;
+    let _difference = 95.5 - 4.3;
 
     // multiplication
-    let product = 4 * 30;
+    let _product = 4 * 30;
 
     // division
-    let quotient = 56.7 / 32.2;
-    let truncated = -5 / 3; // Results in -1
+    let _quotient = 56.7 / 32.2;
+    let _truncated = -5 / 3; // Results in -1
 
     // remainder
-    let remainder = 43 % 5;
+    let _remainder = 43 % 5;
 
     // Rust char is 4 bytes unicode
-    let c = 'z';
-    let z: char = 'ℤ'; // with explicit type annotation
-    let heart_eyed_cat = '😻';
+    let _c = 'z';
+    let _z: char = 'ℤ'; // with explicit type annotation
+    let _heart_eyed_cat = '😻';
 
     // Compount types
 
@@ -54,20 +54,20 @@ fn main() {
 
     // c++ structured bindings unpacking o.o
     // Rust calls it destructuring
-    let (x, y, z) = tup;
+    let (_x, y, _z) = tup;
     println!("The value of y is: {y}");
-    let five_hundred = tup.0;
-    let six_point_four = tup.1;
-    let one = tup.2;
+    let _five_hundred = tup.0;
+    let _six_point_four = tup.1;
+    let _one = tup.2;
 
     // empty tuple is called unit
-    let unit: ();
+    let _unit: ();
 
     // let a = [3, 3, 3, 3, 3];
     let a = [3; 5];
 
-    let first = a[0];
-    let second = a[1];
+    let _first = a[0];
+    let _second = a[1];
 
     // data allocated on the stack
     let array = [1, 2, 3, 4, 5];
@@ -77,10 +77,7 @@ fn main() {
         .read_line(&mut input)
         .expect("Failed to read line");
 
-    let index: usize = input
-        .trim()
-        .parse()
-        .expect("Invalid number");
+    let index: usize = input.trim().parse().expect("Invalid number");
 
     unsafe {
         // looks like debug mode will help me
@@ -91,8 +88,7 @@ fn main() {
     let element = array[index];
     println!("The value of the element at index {index} is: {element}");
 
-    another_function();    
-
+    another_function();
 }
 
 fn another_function() -> () {

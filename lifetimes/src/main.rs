@@ -36,6 +36,11 @@ fn main() {
         println!("The longest string is {result}");
     }
 
+    println!(
+        "The longest string v2 is {}",
+        longest_v2(string1.as_str(), string2)
+    );
+
     // this does not compile even though string1 is longer in logic
     // but we told rust compiler that the reference is the minimum lifetime between string1 and string2
     // in this case string2 is the smaller lifetime hence compiler will say string2 does not live long enough

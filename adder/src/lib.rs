@@ -1,5 +1,5 @@
 pub fn add(left: u64, right: u64) -> u64 {
-    left + right
+    internal_adder(left, right)
 }
 
 pub fn add_two(a: u64) -> u64 {

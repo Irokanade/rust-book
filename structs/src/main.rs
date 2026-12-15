@@ -7,7 +7,7 @@ struct User {
 }
 
 // tuple structs
-// Tuple structs are useful when you want to give the whole tuple a name 
+// Tuple structs are useful when you want to give the whole tuple a name
 // and make the tuple a different type from other tuples
 struct Color(i32, i32, i32);
 struct Point(i32, i32, i32);
@@ -32,7 +32,7 @@ fn main() {
     let user2 = build_user(String::from("user2@rust.com"), String::from("user2"));
 
     // struct update syntax
-    let user3 = User {
+    let _user3 = User {
         email: String::from("user3"),
         ..user2
     };
@@ -58,8 +58,7 @@ fn main() {
 
     // unlike c++ which requires empty struct to be nonzero
     // rust unit-like structs are size 0
-    let subject = AlwaysEqual;
-
+    let _subject = AlwaysEqual;
 }
 
 fn build_user(email: String, username: String) -> User {

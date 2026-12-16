@@ -10,8 +10,10 @@ fn main() {
         process::exit(1);
     });
 
-    println!("Searching for {}", config.query);
-    println!("In file {}", config.file_path);
+    // real grep only prints the output
+    // debug use
+    // println!("Searching for {}", config.query);
+    // println!("In file {}", config.file_path);
 
     // we use if let here since run returns () success which we don't care
     // in this care we only care about the error
@@ -41,6 +43,7 @@ impl Config {
 
 // Box<dyn Error>> any type that implements Error
 // I believe it allocates during runtime should error occur
+// similar to std::exception in C++ it only allocates when there is error
 fn run(config: Config) -> Result<(), Box<dyn Error>> {
     let contents = fs::read_to_string(config.file_path)?;
 

@@ -38,6 +38,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "closure-example"
+version = "0.1.0"
+
+[[package]]
 name = "collections"
 version = "0.1.0"
 dependencies = [
@@ -186,6 +190,10 @@ version = "0.1.0"
 dependencies = [
  "rand",
 ]
+
+[[package]]
+name = "shirt-company"
+version = "0.1.0"
 
 [[package]]
 name = "silly-function"

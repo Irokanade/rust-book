@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["adder","aggregator","backyard",
+members = ["adder","aggregator","backyard", "closure-example",
     "collections",
     "enums", "error-handling",
     "functions", "generics", "greeter",
@@ -9,7 +9,7 @@ members = ["adder","aggregator","backyard",
     "loops", "matches", "minigrep",
     "ownership", "panic",
     "rectangles",
-    "references", "restaurant", "silly-function",
+    "references", "restaurant", "shirt-company", "silly-function",
     "structs", "traits",
     "variables",
 ]

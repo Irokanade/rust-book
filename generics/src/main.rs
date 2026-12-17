@@ -39,6 +39,21 @@ enum MyOption<T> {
     None,
 }
 
+impl<T> MyOption<T> {
+    // FnOnce trait means unwrap_or_else will not call f more than once
+    // Because all closures implement FnOnce,
+    // unwrap_or_else accepts all three kinds of closures and is as flexible as it can be.
+    fn unwrap_or_else<F>(self, f: F) -> T
+    where
+        F: FnOnce() -> T,
+    {
+        match self {
+            MyOption::Some(x) => x,
+            MyOption::None => f(),
+        }
+    }
+}
+
 enum MyResult<T, E> {
     Ok(T),
     Err(E),
@@ -120,6 +135,12 @@ fn main() {
     } else {
         println!("Value is none :(");
     }
+
+    let my_some = my_option_some.unwrap_or_else(|| {
+        println!("Value is None, calling fallback to return 0");
+        0
+    });
+    println!("my_some: {my_some}");
 
     let maybe_result: MyResult<i32, std::io::Error> = MyResult::Ok(200);
     let result = maybe_result.unwrap(); // custom unwrap()

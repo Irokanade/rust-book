@@ -33,13 +33,6 @@ impl Inventory {
 }
 
 fn main() {
-    let upper = 1000;
-    let sum: u32 = (0..)
-        .take_while(|&n| n * n < upper) // Below upper limit
-        .filter(is_odd) // That are odd
-        .sum(); // Sum them
-    println!("functional style: {}", sum);
-
     let store = Inventory {
         shirts: vec![ShirtColor::Blue, ShirtColor::Red, ShirtColor::Blue],
     };
@@ -57,37 +50,4 @@ fn main() {
         "The user with prefence {:?} get {:?}",
         user_pref2, giveaway2
     );
-
-    // where my closure is called on more than one type the compiler cannot infer which type
-    let example_closure = |x| x;
-
-    // therefore if we want the compiler infer we can only call with one type
-    let s = example_closure(String::from("hello"));
-    // let n = example_closure(5);
-    println!("{s}");
-
-    // capturing references or moving ownership
-    let list = vec![1, 2, 3];
-    println!("Before defining closure: {list:?}");
-
-    let only_borrows = || println!("From closure: {list:?}");
-
-    println!("Before calling closure: {list:?}");
-    only_borrows();
-    println!("After calling closure: {list:?}");
-
-    let mut list = vec![1, 2, 3];
-    println!("Before defining closure: {list:?}");
-
-    let mut borrows_mutably = || list.push(7);
-
-    borrows_mutably();
-    // does not work since borrows_mutably still uses the reference after this
-    // println!("After calling closure: {list:?}");
-    borrows_mutably();
-    println!("After calling closure: {list:?}");
-}
-
-fn is_odd(n: &u32) -> bool {
-    (n * n) % 2 == 1
 }

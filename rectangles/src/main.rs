@@ -61,6 +61,67 @@ fn main() {
     println!("Can rect3 hold rect5? {}", rect3.can_hold(&rect5));
 
     let _sq1 = Rectangle::square(30);
+
+    let mut list = [
+        Rectangle {
+            width: 10,
+            height: 1,
+        },
+        Rectangle {
+            width: 3,
+            height: 5,
+        },
+        Rectangle {
+            width: 7,
+            height: 12,
+        },
+    ];
+
+    // The closure gets one argument in the form of a reference to
+    // the current item in the slice being considered,
+    // and it returns a value of type K that can be ordered.
+    // sort_by_key is defined to take FnMut is that is calls
+    // the closure multiple times: once for each item in the slice
+    // our closure does not move capture out of the body so it meets the requirements
+    list.sort_by_key(|r| r.width);
+    list.sort_by_key(Rectangle::width); // alternate syntax
+    println!("{list:#?}");
+
+    // moving out of closure example, won't compile
+    // let mut sort_operations = vec![];
+    // let value = String::from("closure called");
+    // the closure captures `value` and then moves `value` out of the environment by transferring
+    // ownership of value to the sort_operations vector
+    // since our closure will be called more than once moving would make the second call invalid
+    // list.sort_by_key(|r| {
+    //     sort_operations.push(value);
+    //     r.width
+    // });
+    // println!("{list:#?}");
+
+    // to mitigate the issue we keep a counter in the environment and just inc that
+    // then the closure will just capture a mutable reference
+    let mut list = [
+        Rectangle {
+            width: 10,
+            height: 1,
+        },
+        Rectangle {
+            width: 3,
+            height: 5,
+        },
+        Rectangle {
+            width: 7,
+            height: 12,
+        },
+    ];
+
+    let mut num_sort_operations = 0;
+    list.sort_by_key(|r| {
+        num_sort_operations += 1;
+        r.width
+    });
+    println!("{list:#?}, sorted in {num_sort_operations} operations");
 }
 
 fn area(rectangle: &Rectangle) -> u32 {
